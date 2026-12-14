@@ -18,7 +18,7 @@
     }
   ],
   "require": {
-    "php": ">=7.4"
+    "php": ">=8.2"
   },
   "autoload": {
     "psr-4": {
@@ -26,10 +26,10 @@
     }
   },
   "require-dev": {
-    "10up/phpcs-composer": "dev-master",
+    "10up/phpcs-composer": "^3.0",
+    "phpunit/phpunit": "^9.6",
     "wp-phpunit/wp-phpunit": "^7.1",
-    "yoast/phpunit-polyfills": "^4.0",
-    "phpunit/phpunit": "^9.6"
+    "yoast/phpunit-polyfills": "^4.0"
   },
   "scripts": {
     "lint": "phpcs .",
@@ -38,6 +38,9 @@
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform": {
+      "php": "8.2.0"
     }
   }
 }
