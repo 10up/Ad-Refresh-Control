@@ -1,7 +1,7 @@
 === Ad Refresh Control ===
 Contributors:      10up, doomwaxer, davidrgreen, jeffpaul
 Tags:              google, ad manager
-Tested up to:      7.1
+Tested up to:      7.2
 Requires at least: 6.9
 Requires PHP:      8.2
 Stable tag:        1.2.0
