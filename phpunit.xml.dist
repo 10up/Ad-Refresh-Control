@@ -11,21 +11,23 @@
 	convertErrorsToExceptions="true"
 	convertNoticesToExceptions="true"
 	convertWarningsToExceptions="true"
-	cacheResultFile="./tests/.phpunit.result.cache"
+	cacheResultFile="tests/_output/.phpunit.result.cache"
 >
+	<php>
+		<!-- Run the tests in their own tables: wp-env's wp-tests-config.php reads
+		     the prefix from the environment and shares one database with the site
+		     the E2E suite drives. -->
+		<env name="WORDPRESS_TABLE_PREFIX" value="wptests_"/>
+	</php>
 	<testsuites>
 		<testsuite name="integration">
-			<directory suffix="Test.php">./tests/Integration</directory>
+			<directory suffix="Test.php">tests/Integration</directory>
 		</testsuite>
 	</testsuites>
 	<coverage processUncoveredFiles="false">
 		<include>
-			<directory suffix=".php">./includes</directory>
+			<directory suffix=".php">includes</directory>
 			<file>ad-refresh-control.php</file>
 		</include>
-		<report>
-			<clover outputFile="tests/_output/php-coverage.xml" />
-			<html outputDirectory="tests/_output/html" />
-		</report>
 	</coverage>
 </phpunit>
