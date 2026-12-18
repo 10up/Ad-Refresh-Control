@@ -19,6 +19,8 @@ LICENSE.md
 package-lock.json
 package.json
 phpcs.xml
+phpcs.xml.dist
+phpstan.neon.dist
 phpunit.xml
 phpunit.xml.dist
 postcss.config.js
