@@ -10,12 +10,15 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
  * Text Domain:       ad-refresh-control
- * Domain Path:       /languages
  *
  * @package           AdRefreshControl
  */
 
 namespace AdRefreshControl;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 // Useful global constants.
 define( 'AD_REFRESH_CONTROL_VERSION', '1.2.0' );

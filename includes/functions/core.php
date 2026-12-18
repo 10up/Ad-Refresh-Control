@@ -7,6 +7,10 @@
 
 namespace AdRefreshControl\Core;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Default setup routine
  *
