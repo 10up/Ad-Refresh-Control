@@ -91,18 +91,18 @@ function scripts() {
 	);
 	$advertiser_ids       = apply_filters(
 		'avc_advertiser_ids',
-		$avc_settings['advertiser_ids'] ?? []
+		$avc_settings['advertiser_ids'] ?? array()
 	);
-	$advertiser_ids_assoc = [];
+	$advertiser_ids_assoc = array();
 	foreach ( $advertiser_ids as $advertiser_id ) {
 		$advertiser_ids_assoc[ $advertiser_id ] = 1;
 	}
 
 	$line_item_ids       = apply_filters(
 		'avc_line_item_ids',
-		$avc_settings['line_item_ids'] ?? []
+		$avc_settings['line_item_ids'] ?? array()
 	);
-	$line_item_ids_assoc = [];
+	$line_item_ids_assoc = array();
 	foreach ( $line_item_ids as $line_item_id ) {
 		$line_item_ids_assoc[ $line_item_id ] = 1;
 	}
@@ -125,9 +125,9 @@ function scripts() {
 
 	$slot_ids_to_exclude       = apply_filters(
 		'avc_slot_ids_to_exclude',
-		$avc_settings['slot_ids_to_exclude'] ?? []
+		$avc_settings['slot_ids_to_exclude'] ?? array()
 	);
-	$slot_ids_to_exclude_assoc = [];
+	$slot_ids_to_exclude_assoc = array();
 	foreach ( $slot_ids_to_exclude as $slot_id ) {
 		$slot_ids_to_exclude_assoc[ trim( $slot_id ) ] = 1;
 	}
@@ -157,7 +157,7 @@ function scripts() {
 	wp_enqueue_script(
 		'avc_frontend',
 		script_url( 'frontend', 'frontend' ),
-		[],
+		array(),
 		AD_REFRESH_CONTROL_VERSION,
 		true
 	);
@@ -165,7 +165,7 @@ function scripts() {
 	wp_localize_script(
 		'avc_frontend',
 		'AdRefreshControl',
-		[
+		array(
 			'advertiserIds'        => $advertiser_ids_assoc,
 			'lineItemIds'          => $line_item_ids_assoc,
 			'sizesToExclude'       => $sizes_to_exclude,
@@ -174,7 +174,7 @@ function scripts() {
 			'refreshInterval'      => apply_filters( 'avc_refresh_interval', $refresh_interval ),
 			'maximumRefreshes'     => apply_filters( 'avc_maximum_refreshes', $maximum_refreshes ),
 			'refreshCallback'      => apply_filters( 'avc_refresh_callback', false ),
-		]
+		)
 	);
 }
 

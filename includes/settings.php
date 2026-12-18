@@ -163,7 +163,7 @@ function maximum_refreshes_callback() {
 function advertiser_ids_callback() {
 
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['advertiser_ids'] ?? [];
+	$value        = $avc_settings['advertiser_ids'] ?? array();
 
 	?>
 		<label><input type="text" value="<?php echo esc_attr( implode( ',', $value ) ); ?>" name="avc_settings[advertiser_ids]">
@@ -179,7 +179,7 @@ function advertiser_ids_callback() {
  */
 function line_items_callback() {
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['line_item_ids'] ?? [];
+	$value        = $avc_settings['line_item_ids'] ?? array();
 
 	?>
 		<label><input type="text" value="<?php echo esc_attr( implode( ',', $value ) ); ?>" name="avc_settings[line_item_ids]">
@@ -211,7 +211,7 @@ function sizes_to_exclude_callback() {
  */
 function slot_ids_to_exclude_callback() {
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['slot_ids_to_exclude'] ?? [];
+	$value        = $avc_settings['slot_ids_to_exclude'] ?? array();
 
 	$value = array_filter(
 		array_map(
@@ -298,9 +298,8 @@ function sanitize_settings( $settings ) {
 	}
 
 	// advertiser_ids
-	$advertiser_ids_default = [];
+	$advertiser_ids_default = array();
 	if ( ! empty( $settings['advertiser_ids'] ) ) {
-
 		if ( is_array( $settings['advertiser_ids'] ) ) {
 			$advertiser_ids = $settings['advertiser_ids'];
 		} else {
@@ -326,9 +325,8 @@ function sanitize_settings( $settings ) {
 	}
 
 	// Line item IDs.
-	$line_item_ids_default = [];
+	$line_item_ids_default = array();
 	if ( ! empty( $settings['line_item_ids'] ) ) {
-
 		if ( is_array( $settings['line_item_ids'] ) ) {
 			$line_item_ids = $settings['line_item_ids'];
 		} else {
@@ -363,9 +361,8 @@ function sanitize_settings( $settings ) {
 	}
 
 	// Slot IDs.
-	$slot_ids_to_exclude_default = [];
+	$slot_ids_to_exclude_default = array();
 	if ( ! empty( $settings['slot_ids_to_exclude'] ) ) {
-
 		if ( is_array( $settings['slot_ids_to_exclude'] ) ) {
 			$slot_ids_to_exclude = $settings['slot_ids_to_exclude'];
 		} else {
