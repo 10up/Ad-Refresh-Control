@@ -160,7 +160,10 @@ function scripts() {
 		script_url( 'frontend' ),
 		array(),
 		AD_REFRESH_CONTROL_VERSION,
-		true
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 
 	wp_localize_script(
