@@ -1,32 +1,23 @@
-node_modules
-bower_components
-release
-vendor
-.idea
-*.log
+# Dependencies
+/node_modules/
+/vendor/
 
-# Editors
-*.esproj
-*.tmproj
-*.tmproject
-tmtags
-.*.sw[a-z]
-*.un~
-Session.vim
-*.swp
+# Release packages
+/release/
+/Ad-Refresh-Control.zip
 
-# Mac OSX
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
-
-# Windows
-Thumbs.db
-Desktop.ini
-
-*.cache
+# Test output
+/artifacts/
 /tests/_output/*
 !/tests/_output/.gitkeep
-/tests/.phpunit.result.cache
-/artifacts
+.phpunit.result.cache
+
+# Local overrides
+.wp-env.override.json
+.wp-env.test.override.json
+
+# Editor and OS files
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

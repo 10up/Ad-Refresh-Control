@@ -2,10 +2,10 @@
 /.git
 /.github
 /.wordpress-org
-/assets
-/config
-/tests
+/artifacts
 /node_modules
+/release
+/tests
 
 # Files
 .*
@@ -15,12 +15,18 @@ composer.json
 composer.lock
 CONTRIBUTING.md
 CREDITS.md
+eslint.config.mjs
 LICENSE.md
 package-lock.json
 package.json
-phpcs.xml
-phpunit.xml
+phpcs.xml.dist
+phpstan.neon.dist
 phpunit.xml.dist
-postcss.config.js
 README.md
-/artifacts
+webpack.config.js
+
+# Plugin-specific: the JS sources (the build writes dist/), and Composer's vendor/,
+# whose autoloader maps only includes/classes/, which doesn't exist (the plugin
+# loads vendor/autoload.php only if it is there).
+/assets
+/vendor

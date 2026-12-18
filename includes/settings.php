@@ -7,6 +7,10 @@
 
 namespace AdRefreshControl\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Default setup routine
  *
@@ -22,13 +26,15 @@ function setup() {
  * Output setting menu option
  *
  * @since  1.0
+ *
+ * @return void
  */
 function admin_menu() {
 	add_submenu_page(
 		'options-general.php',
 		esc_html__( 'Ad Refresh Control', 'ad-refresh-control' ),
 		esc_html__( 'Ad Refresh Control', 'ad-refresh-control' ),
-		apply_filters( 'avc_menu_access', 'manage_options' ),
+		apply_filters( 'avc_menu_access', 'manage_options' ), // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- Public filter, defaults to manage_options.
 		'ad-refresh-control-settings',
 		__NAMESPACE__ . '\settings_screen'
 	);
@@ -38,6 +44,8 @@ function admin_menu() {
  * Output setting screen
  *
  * @since  1.0
+ *
+ * @return void
  */
 function settings_screen() {
 	?>
@@ -60,9 +68,11 @@ function settings_screen() {
  * Register setting fields and sections
  *
  * @since  1.0
+ *
+ * @return void
  */
 function setup_fields_sections() {
-	add_settings_section( 'arc-section-1', '', '', 'ad-refresh-control' );
+	add_settings_section( 'arc-section-1', '', '__return_false', 'ad-refresh-control' );
 	add_settings_field( 'disable_refresh', esc_html__( 'Disable Ad Refresh', 'ad-refresh-control' ), __NAMESPACE__ . '\disable_refresh_callback', 'ad-refresh-control', 'arc-section-1' );
 	add_settings_field( 'viewability_threshold', esc_html__( 'Viewability Threshold', 'ad-refresh-control' ), __NAMESPACE__ . '\activate_viewability_threshold_callback', 'ad-refresh-control', 'arc-section-1' );
 	add_settings_field( 'refresh_interval', esc_html__( 'Refresh Interval', 'ad-refresh-control' ), __NAMESPACE__ . '\refresh_interval_callback', 'ad-refresh-control', 'arc-section-1' );
@@ -77,6 +87,8 @@ function setup_fields_sections() {
  * Output disable refresh field.
  *
  * @since 1.0
+ *
+ * @return void
  */
 function disable_refresh_callback() {
 
@@ -95,6 +107,8 @@ function disable_refresh_callback() {
  * Output viewability threshold settings field
  *
  * @since 1.0
+ *
+ * @return void
  */
 function activate_viewability_threshold_callback() {
 
@@ -112,6 +126,8 @@ function activate_viewability_threshold_callback() {
  * Output refresh interval settings field
  *
  * @since 1.0
+ *
+ * @return void
  */
 function refresh_interval_callback() {
 
@@ -142,6 +158,8 @@ function refresh_interval_callback() {
  * Output maximum refreshes settings field
  *
  * @since 1.0
+ *
+ * @return void
  */
 function maximum_refreshes_callback() {
 
@@ -159,11 +177,13 @@ function maximum_refreshes_callback() {
  * Output the advertiser id settings field
  *
  * @since 1.0
+ *
+ * @return void
  */
 function advertiser_ids_callback() {
 
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['advertiser_ids'] ?? [];
+	$value        = $avc_settings['advertiser_ids'] ?? array();
 
 	?>
 		<label><input type="text" value="<?php echo esc_attr( implode( ',', $value ) ); ?>" name="avc_settings[advertiser_ids]">
@@ -176,10 +196,12 @@ function advertiser_ids_callback() {
  * Output the line items settings field.
  *
  * @since 1.0.2
+ *
+ * @return void
  */
 function line_items_callback() {
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['line_item_ids'] ?? [];
+	$value        = $avc_settings['line_item_ids'] ?? array();
 
 	?>
 		<label><input type="text" value="<?php echo esc_attr( implode( ',', $value ) ); ?>" name="avc_settings[line_item_ids]">
@@ -192,6 +214,8 @@ function line_items_callback() {
  * Output the sizes to exclude field.
  *
  * @since 1.0.2
+ *
+ * @return void
  */
 function sizes_to_exclude_callback() {
 	$avc_settings = get_option( 'avc_settings' );
@@ -208,17 +232,21 @@ function sizes_to_exclude_callback() {
  * Output the slot IDs to exclude field.
  *
  * @since 1.0.2
+ *
+ * @return void
  */
 function slot_ids_to_exclude_callback() {
 	$avc_settings = get_option( 'avc_settings' );
-	$value        = $avc_settings['slot_ids_to_exclude'] ?? [];
+	$value        = $avc_settings['slot_ids_to_exclude'] ?? array();
 
 	$value = array_filter(
 		array_map(
 			'trim',
 			$value
 		),
-		'strlen'
+		static function ( $slot_id ) {
+			return '' !== $slot_id;
+		}
 	);
 	?>
 		<label><input type="text" value="<?php echo esc_attr( implode( ', ', $value ) ); ?>" name="avc_settings[slot_ids_to_exclude]">
@@ -231,6 +259,8 @@ function slot_ids_to_exclude_callback() {
  * Register settings for options table
  *
  * @since  1.0
+ *
+ * @return void
  */
 function register_settings() {
 	if ( apply_filters( 'avc_menu_access', current_user_can( 'manage_options' ) ) ) {
@@ -241,19 +271,21 @@ function register_settings() {
 /**
  * Sanitize settings for DB
  *
- * @param  array $settings Array of settings.
+ * @param  array<string, mixed> $settings Array of settings.
  * @since  1.0
+ *
+ * @return array<string, mixed> The sanitized settings.
  */
 function sanitize_settings( $settings ) {
 
-	// disable_refresh
+	// Disable refresh.
 	if ( isset( $settings['disable_refresh'] ) && filter_var( $settings['disable_refresh'], FILTER_VALIDATE_BOOLEAN ) ) {
 		$settings['disable_refresh'] = true;
 	} else {
 		$settings['disable_refresh'] = false;
 	}
 
-	// viewability_threshold
+	// Viewability threshold.
 	$viewability_threshold_default = 70;
 	if ( isset( $settings['viewability_threshold'] ) ) {
 		if ( ! is_numeric( $settings['viewability_threshold'] ) || intval( $settings['viewability_threshold'] ) < 0 || intval( $settings['viewability_threshold'] ) > 100 ) {
@@ -286,7 +318,7 @@ function sanitize_settings( $settings ) {
 		$settings['refresh_interval'] = $refresh_interval_default;
 	}
 
-	// maximum_refreshes
+	// Maximum refreshes.
 	$maximum_refreshes_default = 10;
 
 	if ( isset( $settings['maximum_refreshes'] ) ) {
@@ -297,10 +329,9 @@ function sanitize_settings( $settings ) {
 		$settings['maximum_refreshes'] = $maximum_refreshes_default;
 	}
 
-	// advertiser_ids
-	$advertiser_ids_default = [];
+	// Advertiser IDs.
+	$advertiser_ids_default = array();
 	if ( ! empty( $settings['advertiser_ids'] ) ) {
-
 		if ( is_array( $settings['advertiser_ids'] ) ) {
 			$advertiser_ids = $settings['advertiser_ids'];
 		} else {
@@ -309,7 +340,7 @@ function sanitize_settings( $settings ) {
 
 		$advertiser_ids = array_filter(
 			$advertiser_ids,
-			function ( $advertiser_id ): int {
+			function ( $advertiser_id ): bool {
 				return is_numeric( $advertiser_id );
 			}
 		);
@@ -326,9 +357,8 @@ function sanitize_settings( $settings ) {
 	}
 
 	// Line item IDs.
-	$line_item_ids_default = [];
+	$line_item_ids_default = array();
 	if ( ! empty( $settings['line_item_ids'] ) ) {
-
 		if ( is_array( $settings['line_item_ids'] ) ) {
 			$line_item_ids = $settings['line_item_ids'];
 		} else {
@@ -337,7 +367,7 @@ function sanitize_settings( $settings ) {
 
 		$line_item_ids = array_filter(
 			$line_item_ids,
-			function ( $line_item_id ): int {
+			function ( $line_item_id ): bool {
 				return is_numeric( $line_item_id );
 			}
 		);
@@ -363,9 +393,8 @@ function sanitize_settings( $settings ) {
 	}
 
 	// Slot IDs.
-	$slot_ids_to_exclude_default = [];
+	$slot_ids_to_exclude_default = array();
 	if ( ! empty( $settings['slot_ids_to_exclude'] ) ) {
-
 		if ( is_array( $settings['slot_ids_to_exclude'] ) ) {
 			$slot_ids_to_exclude = $settings['slot_ids_to_exclude'];
 		} else {
@@ -374,7 +403,7 @@ function sanitize_settings( $settings ) {
 
 		$slot_ids_to_exclude = array_filter(
 			$slot_ids_to_exclude,
-			function ( $slot_id ): int {
+			function ( $slot_id ): bool {
 				return is_string( $slot_id );
 			}
 		);
