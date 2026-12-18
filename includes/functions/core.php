@@ -36,7 +36,6 @@ function setup() {
 function i18n() {
 	$locale = apply_filters( 'plugin_locale', get_locale(), 'ad-refresh-control' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 	load_textdomain( 'ad-refresh-control', WP_LANG_DIR . '/ad-refresh-control/ad-refresh-control-' . $locale . '.mo' );
-	load_plugin_textdomain( 'ad-refresh-control', false, plugin_basename( AD_REFRESH_CONTROL_PATH ) . '/languages/' );
 }
 
 /**
