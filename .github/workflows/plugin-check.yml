@@ -47,3 +47,5 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: ad-refresh-control
+          # The avc_ hooks are public, and PHPCS checks prefixes against the plugin's own.
+          ignore-codes: WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
