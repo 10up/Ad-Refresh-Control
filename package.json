@@ -51,8 +51,5 @@
   },
   "engines": {
     "node": ">=26"
-  },
-  "dependencies": {
-    "normalize.css": "^8.0.0"
   }
 }
