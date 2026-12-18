@@ -48,4 +48,6 @@ jobs:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: ad-refresh-control
           # The avc_ hooks are public, and PHPCS checks prefixes against the plugin's own.
-          ignore-codes: WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+          # EnqueuedScriptsScope: ad slots are defined in the theme's or ad plugin's JS, so PHP
+          # can't tell which pages have them; the deferred script loads on every front-end page.
+          ignore-codes: WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound,EnqueuedScriptsScope
