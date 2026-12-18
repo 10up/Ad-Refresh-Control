@@ -28,7 +28,7 @@ function admin_menu() {
 		'options-general.php',
 		esc_html__( 'Ad Refresh Control', 'ad-refresh-control' ),
 		esc_html__( 'Ad Refresh Control', 'ad-refresh-control' ),
-		apply_filters( 'avc_menu_access', 'manage_options' ),
+		apply_filters( 'avc_menu_access', 'manage_options' ), // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- Public filter, defaults to manage_options.
 		'ad-refresh-control-settings',
 		__NAMESPACE__ . '\settings_screen'
 	);
@@ -246,14 +246,14 @@ function register_settings() {
  */
 function sanitize_settings( $settings ) {
 
-	// disable_refresh
+	// Disable refresh.
 	if ( isset( $settings['disable_refresh'] ) && filter_var( $settings['disable_refresh'], FILTER_VALIDATE_BOOLEAN ) ) {
 		$settings['disable_refresh'] = true;
 	} else {
 		$settings['disable_refresh'] = false;
 	}
 
-	// viewability_threshold
+	// Viewability threshold.
 	$viewability_threshold_default = 70;
 	if ( isset( $settings['viewability_threshold'] ) ) {
 		if ( ! is_numeric( $settings['viewability_threshold'] ) || intval( $settings['viewability_threshold'] ) < 0 || intval( $settings['viewability_threshold'] ) > 100 ) {
@@ -286,7 +286,7 @@ function sanitize_settings( $settings ) {
 		$settings['refresh_interval'] = $refresh_interval_default;
 	}
 
-	// maximum_refreshes
+	// Maximum refreshes.
 	$maximum_refreshes_default = 10;
 
 	if ( isset( $settings['maximum_refreshes'] ) ) {
@@ -297,7 +297,7 @@ function sanitize_settings( $settings ) {
 		$settings['maximum_refreshes'] = $maximum_refreshes_default;
 	}
 
-	// advertiser_ids
+	// Advertiser IDs.
 	$advertiser_ids_default = array();
 	if ( ! empty( $settings['advertiser_ids'] ) ) {
 		if ( is_array( $settings['advertiser_ids'] ) ) {

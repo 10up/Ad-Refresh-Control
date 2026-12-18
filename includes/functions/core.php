@@ -32,7 +32,7 @@ function setup() {
  * @return void
  */
 function i18n() {
-	$locale = apply_filters( 'plugin_locale', get_locale(), 'ad-refresh-control' );
+	$locale = apply_filters( 'plugin_locale', get_locale(), 'ad-refresh-control' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 	load_textdomain( 'ad-refresh-control', WP_LANG_DIR . '/ad-refresh-control/ad-refresh-control-' . $locale . '.mo' );
 	load_plugin_textdomain( 'ad-refresh-control', false, plugin_basename( AD_REFRESH_CONTROL_PATH ) . '/languages/' );
 }
@@ -52,7 +52,7 @@ function init() {
  * @return void
  */
 function activate() {
-	// First load the init scripts in case any rewrite functionality is being loaded
+	// First load the init scripts in case any rewrite functionality is being loaded.
 	init();
 }
 
@@ -69,7 +69,7 @@ function deactivate() {
 /**
  * Generate an URL to a script, taking into account whether SCRIPT_DEBUG is enabled.
  *
- * @param string $script Script file name (no .js extension)
+ * @param string $script Script file name (no .js extension).
  *
  * @return string|WP_Error URL
  */
@@ -194,7 +194,7 @@ function script_loader_tag( $tag, $handle ) {
 	}
 
 	if ( 'async' !== $script_execution && 'defer' !== $script_execution ) {
-		return $tag; // _doing_it_wrong()?
+		return $tag; // Not async or defer, so leave the tag unchanged.
 	}
 
 	// Abort adding async/defer for scripts that have this script as a dependency. _doing_it_wrong()?
