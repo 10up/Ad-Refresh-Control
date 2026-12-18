@@ -7,8 +7,6 @@
 
 namespace AdRefreshControl\Core;
 
-use WP_Error;
-
 /**
  * Default setup routine
  *
@@ -71,7 +69,7 @@ function deactivate() {
  *
  * @param string $script Script file name (no .js extension).
  *
- * @return string|WP_Error URL
+ * @return string URL
  */
 function script_url( $script ) {
 	return AD_REFRESH_CONTROL_URL . "dist/js/{$script}.js";
@@ -156,7 +154,7 @@ function scripts() {
 
 	wp_enqueue_script(
 		'avc_frontend',
-		script_url( 'frontend', 'frontend' ),
+		script_url( 'frontend' ),
 		array(),
 		AD_REFRESH_CONTROL_VERSION,
 		true
