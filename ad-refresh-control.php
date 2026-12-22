@@ -4,6 +4,7 @@
  * Plugin URI:        https://github.com/10up/Ad-Refresh-Control
  * Description:       Enable Active View refresh for Google Ad Manager ads without needing to modify any code.
  * Version:           1.2.0
+ * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
